@@ -1,180 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="style/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="style/Icon/Favicon.png">
-
-    <title>SD EXPRESS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SD EXPRESS — Acceso rápido</title>
+<meta name="description" content="SD EXPRESS · Tu proveedor de confianza. Exportación e importación desde Panamá: contacto, catálogos y preguntas frecuentes.">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SD EXPRESS — Acceso rápido">
+<meta property="og:description" content="Exportación e importación desde Panamá: contacto por WhatsApp, catálogos y preguntas frecuentes.">
+<meta property="og:url" content="https://acceso-rapido.vercel.app/">
+<meta property="og:image" content="https://acceso-rapido.vercel.app/img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23217732'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="media/img/hero.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Foto de portada con filtro verde corporativo */
+.hero-photo{background-image:linear-gradient(180deg,rgba(10,13,11,0.32) 0%,rgba(10,13,11,0.42) 28%,rgba(10,13,11,0.6) 50%,rgba(10,13,11,0.78) 70%,rgba(10,13,11,0.92) 86%,#0A0D0B 100%),linear-gradient(rgba(33,160,70,0.6),rgba(33,160,70,0.6)),url(media/img/hero.webp);background-blend-mode:normal,color,normal;background-size:cover;background-position:58% 30%;background-repeat:no-repeat}
+@keyframes hero-in{from{opacity:0;transform:scale(1.14)}to{opacity:1;transform:scale(1)}}
+@keyframes hero-loop{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.08) translate(-1.5%,1%)}100%{transform:scale(1) translate(0,0)}}
+.sweep::before{content:"";position:absolute;top:-10%;left:-70%;width:70%;height:120%;background:radial-gradient(ellipse 50% 45% at 50% 50%,rgba(33,160,70,0.28),rgba(33,119,50,0.1) 55%,rgba(33,119,50,0) 75%);filter:blur(28px);opacity:0;transform:rotate(-14deg)}
+@keyframes sweep{0%{transform:rotate(-14deg) translateX(0);opacity:0}12%{opacity:1}68%{opacity:1}80%{transform:rotate(-14deg) translateX(240%);opacity:0}100%{transform:rotate(-14deg) translateX(240%);opacity:0}}
+.social{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;background:rgba(255,255,255,0.1);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,0.3);box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),inset 0 -1px 0 rgba(255,255,255,0.08),0 4px 14px rgba(0,0,0,0.3);transition:background-color 160ms ease,border-color 160ms ease}
+.social:active{background:rgba(255,255,255,0.26)}
+.secnav a{flex:1;min-height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#DCE3DE;transition:background-color 200ms ease,color 200ms ease}
+.secnav a.on{background:rgba(111,220,140,0.16);color:#6FDC8C}
+.secnav a:active{background:rgba(111,220,140,0.22);color:#6FDC8C}
+.contact{flex:1;min-width:0;min-height:48px;padding:6px 14px;border-radius:14px;display:flex;align-items:center;gap:12px}
+.contact .who{font-weight:500;font-size:10px;line-height:1.2;letter-spacing:0.08em;color:#B7C3BB}
+.contact .num{font-weight:600;font-size:15px;line-height:1.25}
+.cat{flex:1;min-width:0;min-height:64px;padding:10px 14px;border-radius:14px;display:flex;align-items:center;gap:14px}
+.cat .iso{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+.cat .t{font-weight:600;font-size:16px;line-height:1.3}
+.cat .s{font-size:13px;line-height:1.35;color:#B7C3BB}
+/* Flechas: pequeño empujón a la derecha cada 2 s, escalonado de arriba abajo (el retraso lo pone el script) */
+@keyframes nudge{0%,40%,100%{transform:translateX(0)}52%{transform:translateX(6px)}64%{transform:translateX(0)}74%{transform:translateX(3px)}84%{transform:translateX(0)}}
+main [data-icon^="arrow"]{display:inline-flex;will-change:transform;animation:nudge 2s cubic-bezier(.45,0,.55,1) infinite}
+.faq{padding:16px 0;display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(255,255,255,0.12)}
+.faq:first-child{border-top:0}
+.faq h3{margin:0;font-weight:600;font-size:16px;line-height:1.35}
+.faq p{margin:0;font-size:15px;line-height:1.55;color:#DCE3DE}
+.foot-social a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;opacity:.85;transition:opacity 160ms ease,transform 140ms cubic-bezier(.2,.8,.2,1)}
+.foot-social a:active{opacity:1;transform:scale(.88)}
+h2{margin:0;font-weight:700;font-size:22px}
+section{scroll-margin-top:72px}
+@media (hover:hover){.social:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.45)}.secnav a:hover{color:#FFFFFF;background:rgba(255,255,255,0.08)}.secnav a.on:hover{background:rgba(111,220,140,0.26);color:#6FDC8C}.mail:hover{filter:brightness(1.07)}.addr:hover{color:#FFFFFF;text-decoration-color:#6FDC8C}.foot-social a:hover{opacity:1}}
+</style>
 </head>
 <body>
-    <main>
-        <section>
-            <header>
-                <img src="style/Imagen/Logotipo.svg" alt="Logotipo de la empresa SD EXPRESS">
-            </header>
-
-            <article class="RRSS"><a href="https://www.instagram.com/oficial_sdexpress?igsh=MW1yaW9yMmU2OTRvMQ%3D%3D&utm_source=qr">
-                <div class="icon_instagram">
-                    <img src="style/Icon/Group 752.svg" alt="Logotipo de Instagram">
-                </div></a>
-                <div class="icon_facebook"><a href="https://www.facebook.com/share/17323RxwUF/?mibextid=wwXIfr">
-                    <img src="style/Icon/Group 755.svg" alt="Logotipo de Facebook">
-                </div></a>
-                <div class="icon_tiktok"><a href="https://www.tiktok.com/@oficial_sdexpress?_r=1&_t=ZG-97olCfbctaC">
-                    <img src="style/Icon/Group 753.svg" alt="Logotipo de TikTok">
-                </div></a>
-            </article>
-
-            <article class="cont_contact">
-                <h2>Contáctenos</h2>
-
-                <a href="https://wa.me/50764880091" target="_blank" class="btn-link">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Call Chat Rounded.svg" alt="Icono de llamada">
-                    </div>
-                    <p>+507 6488 0091</p>
-                </a>
-
-                <a href="https://wa.me/50763630201" target="_blank" class="btn-link">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Call Chat Rounded.svg" alt="Icono de llamada">
-                    </div>
-                    <p>+507 6363 0201</p>
-                </a>
-
-                <a href="https://wa.me/50768245588" target="_blank" class="btn-link">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Call Chat Rounded.svg" alt="Icono de llamada">
-                    </div>
-                    <p>+507 6824 5588</p>
-                </a>
-
-                <a href="https://wa.me/34602483604" target="_blank" class="btn-link">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Call Chat Rounded.svg" alt="Icono de llamada">
-                    </div>
-                    <p>+34 602 48 3604</p>
-                </a>
-
-                <a href="mailto:info@sddosel.com" target="_blank" class="btn-link">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Letter.svg" alt="Icono de mensajes">
-                    </div>
-                    <p>Envíar Correo</p>
-                </a>
-
-                <a href="https://tracking.sddosel.com/" target="_blank" class="btn-link">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Box.svg" alt="Icono de paquetería">
-                    </div>
-                    <p>Sigue tu paquete</p>
-                </a>
-            </article>
-
-            <article class="cont_catalog">
-                <h2>Catálogos</h2>
-
-                <a href="style/Catálogo de Motos.pdf" class="btn-link" target="_blank">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Torvan.svg" alt="Isotipo de Torvan">
-                    </div>
-                    <p>Motos Torvan PDF</p>
-                </a>
-
-                <a href="https://catalogo-torvan-tx4fm.kinsta.page/" class="btn-link" target="_blank">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Torvan.svg" alt="Isotipo de Torvan">
-                    </div>
-                    <p>Catálogo interactivo Torvan</p>
-                </a>
-
-                <a href="style/Catálogo Baterías Motos Torvan (SD EXPRESS).pdf" class="btn-link" target="_blank">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Torvan.svg" alt="Isotipo de Torvan">
-                    </div>
-                    <p>Baterías Torvan</p>
-                </a>
-
-                <a href="style/Catálogo Sako.pdf" class="btn-link" target="_blank">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon//Sako.svg" alt="Isotipo de Sako">
-                    </div>
-                    <p>Kit Solares</p>
-                </a>
-
-                <a href="style/Catalogo de Productos de SD EXPRESS.pdf" class="btn-link" target="_blank">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/SD EXPRESS.svg" alt="Icono de reconocimiento">
-                    </div>
-                    <p>Carga Comercial</p>
-                </a>
-
-                <a href="style/Catálogo de Autos Eléctricos.pdf" class="btn-link" target="_blank">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Download.svg" alt="Icono de descargar">
-                    </div>
-                    <p>Importación de Autos</p>
-                </a>
-            </article>
-            
-            <!-- 
-            <article class="cont_store_online_islabeya">
-                <h2>Nuestro Marketplace</h2>
-
-                <a href="https://islabeya.com/" class="btn-link" target="_blank">
-
-                    <div class="cont_icon_contact">
-                        <img src="style/Icon/Cart Check.svg" alt="Icono de carrito de tienda">
-                    </div>
-                    <p>Compra en IslaBeya</p>
-                </a>
-            </article>
-            -->
-
-            <article class="cont_store_online_islabeya">
-                <h2>Preguntas más frecuentes</h2>
-                <p><span>¿Cuál es el pedido mínimo?</span><br>
-                    Trabajamos con ventas al por mayor por contenedor. 
-                    El pedido mínimo varía según el producto. Contáctanos para recibir una cotización personalizada.
-                </p>
-
-                <p><span>¿A qué países exportan?</span><br>
-                    Exportamos a cualquier destino internacional. 
-                    Coordinamos la logística completa hasta el país de entrega.
-                </p>
-                
-                <p><span>¿Cuánto tiempo tarda en llegar mi pedido?</span><br>
-                    Los tiempos de entrega dependen del destino y el tipo de mercancía. 
-                    Te informamos el tiempo estimado al confirmar tu orden.
-                </p>
-
-                <p><span>¿Ofrecen servicio de paquetería?</span><br>
-                    Sí. Ofrecemos envío de paquetería en cajas de hasta 40kg y 50kg a precio fijo.
-                </p>
-
-                <p><span>¿Cómo puedo hacer un pedido?</span><br>
-                    Escríbenos directamente por WhatsApp o correo electrónico y un asesor te atenderá de inmediato.
-                </p>
-            </article>
-        </section>
-    </main>
+<div id="top" style="position: relative; overflow: hidden; min-height: 100vh">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0">
+<div class="hero-photo" style="position: absolute; top: 0; left: 0; right: 0; height: 760px"></div>
+<div class="sweep" style="position: absolute; top: 44%; bottom: 0; left: 0; right: 0; overflow: hidden"></div>
+</div>
+<div style="position: relative; z-index: 1">
+<header style="padding: 44px 20px 24px">
+<div style="max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<h1 class="i1" style="margin: 0; line-height: 0"><span data-icon="logo 250 109.4" data-label="SD EXPRESS" style="display: block; width: 250px; max-width: 72vw; min-height: 1px; aspect-ratio: 250 / 109.4; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45))"></span></h1>
+<p class="i2" style="margin: -6px 0 0; font-size: 20px; font-weight: 500; line-height: 1.3">Tu proveedor de confianza</p>
+<div class="glass i3" style="display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; color: #DCE3DE">
+<span>EXPORT</span><span style="width: 14px; height: 1px; background: rgba(255,255,255,0.4)"></span><span>IMPORT</span><span style="width: 14px; height: 1px; background: rgba(255,255,255,0.4)"></span><span>PANAMÁ</span>
+</div>
+<nav aria-label="Redes sociales" style="display: flex; gap: 10px; margin-top: 4px">
+<a class="tap social i4" href="https://www.facebook.com/share/17323RxwUF/" target="_blank" rel="noopener" aria-label="Facebook de SD EXPRESS"><span data-icon="fb 17.5 28"></span></a>
+<a class="tap social i5" href="https://www.instagram.com/oficial_sdexpress" target="_blank" rel="noopener" aria-label="Instagram de SD EXPRESS"><span data-icon="ig 24.5 28"></span></a>
+<a class="tap social i6" href="https://www.tiktok.com/@oficial_sdexpress" target="_blank" rel="noopener" aria-label="TikTok de SD EXPRESS"><span data-icon="tt 23.6 27"></span></a>
+</nav>
+</div>
+</header>
+<nav class="i7" aria-label="Secciones" style="position: sticky; top: 0; z-index: 3; padding: 10px 20px">
+<div class="glass secnav" style="max-width: 480px; margin: 0 auto; padding: 6px; border-radius: 999px; display: flex; gap: 4px; background: rgba(10,13,11,0.55)">
+<a class="tap on" href="#contacto">Contacto</a><a class="tap" href="#catalogos">Catálogos</a><a class="tap" href="#preguntas">Preguntas</a>
+</div>
+</nav>
+<main style="max-width: 480px; margin: 0 auto; padding: 20px 20px 40px; display: flex; flex-direction: column; gap: 40px">
+<a class="glass tap rv" href="https://tracking.sddosel.com" target="_blank" rel="noopener" style="min-height: 50px; padding: 6px 14px 6px 6px; border-radius: 14px; display: flex; align-items: center; gap: 12px; background: rgba(111,220,140,0.14); border-color: rgba(111,220,140,0.45)">
+<span data-icon="truck 22.5 18" style="width: 38px; height: 38px; flex: none; border-radius: 10px; background: #6FDC8C; color: #003A26; display: flex; align-items: center; justify-content: center"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-weight: 700; font-size: 15px; line-height: 1.25">Sigue tu paquete</span><span style="font-size: 12px; line-height: 1.25; color: #DCE3DE">Consulta el estado de tu envío</span></span>
+<span data-icon="arrow 15.8 18" style="flex: none; color: #6FDC8C"></span>
+</a>
+<section id="contacto" aria-labelledby="t-contacto" style="display: flex; flex-direction: column; gap: 12px">
+<div class="rv" style="padding: 0 4px 2px"><h2 id="t-contacto">Contacto</h2></div>
+<div id="contacts" style="display: contents"></div>
+<a class="tap mail rv" href="mailto:ventas@sddosel.com" style="min-height: 48px; padding: 6px 14px; border-radius: 14px; background: #6FDC8C; color: #003A26; display: flex; align-items: center; gap: 14px; border: 1px solid rgba(255,255,255,0.35); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 14px 34px rgba(33,160,70,0.28)">
+<span data-icon="mail 20 20" style="width: 32px; height: 32px; flex: none; border-radius: 10px; background: rgba(0,58,38,0.12); display: flex; align-items: center; justify-content: center"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px; line-height: 1.25">Escríbenos un correo</span><span style="font-size: 12px; line-height: 1.25">ventas@sddosel.com</span></span>
+<span data-icon="arrow 15.8 18"></span>
+</a>
+</section>
+<section id="catalogos" aria-labelledby="t-catalogos" style="display: flex; flex-direction: column; gap: 12px">
+<div class="rv" style="padding: 0 4px 2px"><h2 id="t-catalogos">Catálogos</h2></div>
+<div id="cats" style="display: contents"></div>
+</section>
+<section id="preguntas" aria-labelledby="t-preguntas" style="display: flex; flex-direction: column; gap: 10px">
+<div class="rv" style="padding: 0 4px 2px"><h2 id="t-preguntas">Preguntas más frecuentes</h2></div>
+<div id="faqs" style="display: flex; flex-direction: column; padding: 0 4px"></div>
+</section>
+</main>
+<footer style="padding: 8px 20px 40px">
+<div style="max-width: 480px; margin: 0 auto; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 13px; color: #B7C3BB">
+<a class="glass tap" href="#top" style="min-height: 44px; padding: 0 18px; border-radius: 999px; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px"><span data-icon="up 10.5 14"></span>Volver arriba</a>
+<a class="tap addr" href="https://www.google.com/maps/search/?api=1&amp;query=Zona%20Libre%2C%20Lote%2017%2C%20Manzana%2016-A%2C%20Avenida%20San%20Eladio%2C%20Corregimiento%20de%20Barrio%20Sur%2C%20Col%C3%B3n%2C%20Panam%C3%A1" target="_blank" rel="noopener" style="display: block; max-width: 320px; padding: 6px 4px; line-height: 1.45; text-decoration: underline; text-decoration-color: rgba(111,220,140,0.4); text-underline-offset: 3px">Zona Libre, Lote 17, Manzana 16-A, Avenida San Eladio, Corregimiento de Barrio Sur Colón, Panamá.</a>
+<nav aria-label="Redes sociales" class="foot-social" style="display: flex; justify-content: center; margin-top: 4px">
+<a href="https://www.facebook.com/share/17323RxwUF/" target="_blank" rel="noopener" aria-label="Facebook de SD EXPRESS"><span data-icon="fb 12.5 20"></span></a>
+<a href="https://www.instagram.com/oficial_sdexpress" target="_blank" rel="noopener" aria-label="Instagram de SD EXPRESS"><span data-icon="ig 17.5 20"></span></a>
+<a href="https://www.tiktok.com/@oficial_sdexpress" target="_blank" rel="noopener" aria-label="TikTok de SD EXPRESS"><span data-icon="tt 17.5 20"></span></a>
+</nav>
+<span style="font-weight: 500; font-size: 12px; letter-spacing: 0.08em">© 2026 <span style="white-space: nowrap">SD EXPRESS</span></span>
+</div>
+</footer>
+</div>
+</div>
+<script>
+const CONTACTS = [['DUAN', '+507 6488 0091', '50764880091'], ['LOURDES', '+507 6457 6110', '50764576110'], ['JUDIT', '+507 6363 0201', '50763630201'], ['SARA', '+34 602 48 3604', '34602483604']];
+const CATS = [
+  ['torvan', 'Motos Torvan', 'Web · Catálogo de motos', 'catalogo.html', false],
+  ['torvan', 'Baterías Torvan', 'Web · Catálogo de baterías', 'baterias.html', false],
+  ['sako', 'Kits Solares Sako', 'Web · Catálogo de energía solar', 'sako.html', false],
+  ['iso', 'Carga Comercial', 'Web · Alimentos, construcción y electrodomésticos', 'carga.html', false],
+  ['iso', 'Envíos de Autos', 'Web · Servicio de envío de autos eléctricos', 'autos.html', false],
+  ['iso', 'Cigarros Manchester', 'Web · Catálogo de cigarros', 'cigarros.html', false]
+];
+const FAQ = [
+  ['¿Cuál es el pedido mínimo?', 'Trabajamos con ventas al por mayor por contenedor. El pedido mínimo varía según el producto. Contáctanos para recibir una cotización personalizada.'],
+  ['¿A qué países exportan?', 'Exportamos a cualquier destino internacional. Coordinamos la logística completa hasta el país de entrega.'],
+  ['¿Cuánto tiempo tarda en llegar mi pedido?', 'Los tiempos de entrega dependen del destino y el tipo de mercancía. Te informamos el tiempo estimado al confirmar tu orden.'],
+  ['¿Ofrecen servicio de paquetería?', 'Sí. Ofrecemos envío de paquetería en cajas de hasta 40 kg y 50 kg a precio fijo.'],
+  ['¿Cómo puedo hacer un pedido?', 'Escríbenos directamente por WhatsApp o correo electrónico y un asesor te atenderá de inmediato.']
+];
+const ISO = { torvan: 'torvan 30 24.1', sako: 'sako 23.1 27', iso: 'iso 25 25' };
+document.getElementById('contacts').innerHTML = CONTACTS.map(([n, t, w]) =>
+  '<div class="rv" style="display: flex"><a class="glass tap contact" href="https://wa.me/' + w + '" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a ' + n + ' al ' + t + '">' +
+  '<span data-icon="wa 19.3 22" style="flex: none; color: #6FDC8C"></span>' +
+  '<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span class="who">' + n + '</span><span class="num">' + t + '</span></span>' +
+  '<span data-icon="arrow 14 16" style="flex: none; margin-left: auto; color: #6FDC8C"></span></a></div>').join('');
+document.getElementById('cats').innerHTML = CATS.map(([iso, t, s, href, ext]) =>
+  '<div class="rv" style="display: flex"><a class="glass tap cat" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+  '<span class="iso" data-icon="' + ISO[iso] + '"></span>' +
+  '<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="t">' + t + '</span><span class="s">' + s + '</span></span>' +
+  '<span data-icon="arrow 14 16" style="flex: none; margin-left: auto; color: #6FDC8C"></span></a></div>').join('');
+document.getElementById('faqs').innerHTML = FAQ.map(([q, a]) => '<div class="faq rv"><h3>' + q + '</h3><p>' + a + '</p></div>').join('');
+// Flechas escalonadas: cada una empieza un poco después que la anterior, de arriba abajo
+document.querySelectorAll('main [data-icon^="arrow"]').forEach((el, i) => { el.style.animationDelay = (i * 0.15).toFixed(2) + 's'; });
+// El menú de secciones marca la sección en la que estás
+(function () {
+  const links = Array.prototype.slice.call(document.querySelectorAll('.secnav a'));
+  const set = (id) => links.forEach((l) => l.classList.toggle('on', l.getAttribute('href') === '#' + id));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(e.target.id); }), { rootMargin: '-40% 0px -55% 0px' });
+    ['contacto', 'catalogos', 'preguntas'].forEach((id) => io.observe(document.getElementById(id)));
+  }
+  window.addEventListener('scroll', () => {
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) set('preguntas');
+    else if (window.scrollY < 120) set('contacto');
+  }, { passive: true });
+})();
+</script>
+<script src="icons.js"></script>
+<script src="reveal.js"></script>
 </body>
 </html>

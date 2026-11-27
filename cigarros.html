@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de Cigarros Manchester — SD EXPRESS</title>
+<meta name="description" content="Catálogo de cigarros Manchester: precios por rueda y por cajón. SD EXPRESS, Panamá.">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo de Cigarros Manchester — SD EXPRESS">
+<meta property="og:description" content="Catálogo de cigarros Manchester: precios por rueda y por cajón. SD EXPRESS, Panamá.">
+<meta property="og:url" content="https://acceso-rapido.vercel.app/cigarros">
+<meta property="og:image" content="media/cigarros/king20.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23217732'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://uvocdxxpitdzfwdfzdko.supabase.co">
+<link rel="preload" as="image" href="media/cigarros/th/king20b.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/cigarros/th/king10.webp" fetchpriority="high">
+<link rel="preload" as="script" href="media/js/datos-cigarros-1.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="media/js/productos-5.css">
+<style>
+.px2{display:flex;gap:28px;align-items:flex-start}
+.px2>div{display:flex;flex-direction:column}
+.px2 em{font-style:normal;font-size:13px;font-weight:600;color:#B7C3BB;margin-top:2px}
+.px2>div+div{padding-left:28px;border-left:1px solid rgba(255,255,255,0.14);margin-left:-0px}
+/* Etiqueta "Cajón" arriba del precio (tarjeta y detalle), como "Contenedor" en carga */
+#grid .price::before,.px2 .lb{content:"Cajón";display:block;font-size:11px;line-height:1.2;font-weight:600;letter-spacing:0.02em;color:#B7C3BB;margin-bottom:1px}
+#grid .card[data-id^="nano"] .price::before{content:"Cajón ×2"}
+.px2 .lb{font-size:13px;margin-bottom:2px}
+/* El precio de la rueda va en verde también en los agotados */
+#grid .tg.o{background:#6FDC8C;color:#003A26}
+</style>
+</head>
+<body>
+<nav class="intro-nav" aria-label="Navegación" style="position: sticky; top: 0; z-index: 5; padding: calc(22px + env(safe-area-inset-top)) 16px 16px; background: linear-gradient(180deg, #0A0D0B 0%, #0A0D0B 88%, rgba(10,13,11,0) 100%)">
+<div class="glass bar" style="max-width: 480px; margin: 0 auto">
+<a class="tap back" href="index.html" aria-label="Volver al acceso rápido de SD EXPRESS"><span data-icon="arrow 16 18"></span></a>
+<h1 style="margin: 0; font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap">Cigarros <span style="color: #6FDC8C">Manchester</span></h1>
+<span data-icon="logo 69 30" data-label="SD EXPRESS" style="margin-left: auto; flex: none"></span>
+</div>
+</nav>
+<main style="max-width: 480px; margin: 0 auto; padding: 8px 20px 48px; display: flex; flex-direction: column; gap: 26px">
+<div id="grid" style="display: flex; flex-direction: column; gap: 26px"></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding-top: 6px">
+<p style="margin: 0; font-size: 14px; font-weight: 600">Cigarros Manchester, distribución de <span style="color: #6FDC8C">SD EXPRESS</span></p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; color: #B7C3BB">© 2026 SD EXPRESS</p>
+</div>
+</main>
+<div id="detail"></div>
+<script src="media/js/datos-cigarros-1.js"></script>
+<script>
+// Precios del catálogo (rueda con centavos, cajón)
+var PR = { king20: [3.30, 160], king10: [3.30, 160], royal: [3.60, 175], dcarandano: [4.80, 240], dcuva: [4.80, 240], nanopurple: [3.60, 175], nanorusset: [3.60, 175], sschoc: [3.30, 160], ssmelon: [3.30, 160], ssfresa: [3.70, 180], icy: [3.30, 160], sapphire: [3.60, 175], lights: [3.60, 175], special: [3.60, 175], reserve: [3.70, 180], blastred: [3.70, 180], blastpurple: [3.70, 180], blastgreen: [3.70, 180], navy: [3.60, 175], queen: [3.70, 180], bluemist: [3.70, 180], icecrush: [3.70, 180], berry: [3.70, 180], maroon: [3.70, 180], menthol: [3.90, 190] };
+CAT.items.forEach(function (p) {
+  if (p.id === 'king20') p.img = 'king20b'; // misma altura visual que las demás cajetillas
+  if (p.id === 'dcarandano') p.img = 'dcarandano2'; // foto sin la sombra gris alrededor
+  if (!/cigarrillos/.test(p.key)) p.key = '20 cigarrillos'; // los que no indican cantidad
+  var r = PR[p.id];
+  if (r) { p.rueda = r[0]; p.price = r[1]; }
+  p.x2 = /×2/.test(p.unit || ''); p.unit = ''; // la unidad va como etiqueta arriba del precio
+  p.cents = true;
+  p.tag = 'Rueda $' + p.rueda.toFixed(2);
+  p.dtag = p.key; // en el detalle la cápsula lleva la cantidad de cigarrillos
+  if (p.id === 'blastgreen') { p.out = true; p.cat = p.cat + ' · ' + p.key; p.dtag = 'Agotado'; } // agotado
+  p.stats = []; p.specs = [];
+});
+// Detalle: precio del cajón y de la rueda uno al lado del otro
+new MutationObserver(function () {
+  var pg = document.querySelector('#detail .page'); if (!pg || pg.getAttribute('data-px')) return;
+  var id = (location.hash || '').slice(1), p = null;
+  CAT.items.forEach(function (x) { if (x.id === id) p = x; });
+  var bp = pg.querySelector('.bp'); if (!bp || !p) return;
+  pg.setAttribute('data-px', '1');
+  var m = function (n) { var t = n.toFixed(2).split('.'); return '<small></small>$' + Number(t[0]).toLocaleString('en-US') + '<small>.' + t[1] + '</small>'; };
+  var box = document.createElement('div'); box.className = 'px2';
+  box.innerHTML = '<div><span class="lb">' + (p.x2 ? 'Cajón ×2' : 'Cajón') + '</span><span class="bp">' + m(p.price) + '</span><em>USD</em></div><div><span class="lb">Rueda</span><span class="bp">' + m(p.rueda) + '</span><em>USD</em></div>';
+  bp.replaceWith(box);
+  var sp = pg.querySelector('.spec'); if (sp && !sp.querySelector('div')) sp.remove();
+  var st = pg.querySelector('.stats'); if (st && !st.children.length) st.remove();
+}).observe(document.getElementById('detail'), { childList: true, subtree: true });
+</script>
+
+<script src="media/js/productos-5.js"></script>
+<script src="dedup.js"></script>
+</body>
+</html>

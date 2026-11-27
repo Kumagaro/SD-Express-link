@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de Carga Comercial — SD EXPRESS</title>
+<meta name="description" content="Catálogo de carga comercial por contenedor: alimentos, materiales de construcción y electrodomésticos. SD EXPRESS, Panamá.">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo de Carga Comercial — SD EXPRESS">
+<meta property="og:description" content="Catálogo de carga comercial por contenedor: alimentos, materiales de construcción y electrodomésticos. SD EXPRESS, Panamá.">
+<meta property="og:url" content="https://acceso-rapido.vercel.app/carga">
+<meta property="og:image" content="media/carga/c006.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23217732'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://uvocdxxpitdzfwdfzdko.supabase.co">
+<link rel="preload" as="image" href="media/carga/th/c006.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/carga/th/c010.webp" fetchpriority="high">
+<link rel="preload" as="script" href="media/js/datos-carga-1.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="media/js/productos-5.css">
+<style>
+/* Etiqueta "Contenedor" arriba del precio (tarjeta y detalle) */
+#grid .price::before,#detail .bp::before{content:"Contenedor";display:block;font-size:11px;line-height:1.2;font-weight:600;letter-spacing:0.02em;color:#B7C3BB;margin-bottom:1px}
+#detail .bp::before{font-size:13px;margin-bottom:2px}
+/* Detalle: precio por contenedor y precio por unidad uno al lado del otro */
+.px2{display:flex;gap:24px;align-items:flex-start}
+.px2>div{display:flex;flex-direction:column;min-width:0}
+.px2>div+div{padding-left:24px;border-left:1px solid rgba(255,255,255,0.14)}
+#detail .px2>div+div .bp::before{content:"Por unidad"}
+#detail .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fl-bar{padding:4px;border-radius:999px;display:flex;gap:2px;background:rgba(10,13,11,0.82);-webkit-backdrop-filter:none;backdrop-filter:none}
+.fl-bar .pill{flex:1 1 auto;min-height:36px;padding:0 7px;border-radius:999px;border:0;cursor:pointer;font-size:12px!important;letter-spacing:-0.01em;font-weight:600;background:transparent;color:#DCE3DE;white-space:nowrap;display:flex;align-items:center;justify-content:center;transition:background-color .18s ease,color .18s ease}
+@media (max-width:419px){.fl-bar{display:grid;grid-template-columns:1fr 1fr;border-radius:20px}.fl-bar .pill{font-size:13px!important}}
+.fl-bar .pill[aria-pressed="true"]{background:#6FDC8C;color:#003A26}
+.grp[hidden]{display:none}
+.tg.o{background:#6FDC8C;color:#003A26}
+.chip.free:not(.o){display:none}
+</style>
+</head>
+<body>
+<nav class="intro-nav" aria-label="Navegación" style="position: sticky; top: 0; z-index: 5; padding: calc(22px + env(safe-area-inset-top)) 16px 16px; background: linear-gradient(180deg, #0A0D0B 0%, #0A0D0B 88%, rgba(10,13,11,0) 100%)">
+<div class="glass bar" style="max-width: 480px; margin: 0 auto">
+<a class="tap back" href="index.html" aria-label="Volver al acceso rápido de SD EXPRESS"><span data-icon="arrow 16 18"></span></a>
+<h1 style="margin: 0; font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap">Carga <span style="color: #6FDC8C">Comercial</span></h1>
+<span data-icon="logo 69 30" data-label="SD EXPRESS" style="margin-left: auto; flex: none"></span>
+</div>
+<div style="max-width: 480px; margin: 0 auto; padding: 10px 0 0">
+<div id="filters" role="group" aria-label="Filtrar por tipo de producto" class="glass fl-bar"><button type="button" class="pill" aria-pressed="true" data-f="">Todos</button><button type="button" class="pill" aria-pressed="false" data-f="Alimentos">Alimentos</button><button type="button" class="pill" aria-pressed="false" data-f="Materiales de construcción">Construcción</button><button type="button" class="pill" aria-pressed="false" data-f="Electrodomésticos">Electrodomésticos</button></div>
+</div>
+</nav>
+<main style="max-width: 480px; margin: 0 auto; padding: 8px 20px 48px; display: flex; flex-direction: column; gap: 26px">
+<div id="grid" style="display: flex; flex-direction: column; gap: 26px"></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding-top: 6px">
+<p style="margin: 0; font-size: 14px; font-weight: 600">Carga comercial por contenedor de <span style="color: #6FDC8C">SD EXPRESS</span></p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; color: #B7C3BB">© 2026 SD EXPRESS</p>
+</div>
+</main>
+<div id="detail"></div>
+<script src="media/js/datos-carga-1.js"></script>
+<script>
+// Carga Comercial: precio grande siempre por contenedor; cápsula siempre precio por unidad; sin datos repetidos en el detalle
+(function () {
+  CAT.wa = '50768303428'; // WhatsApp de carga comercial: +507 6830 3428
+  var U = { harina: 17.20, arroz25: 20.47, salchicha: 0.74, mdm: 14.40, bolsa: 0.0085 };
+  var num = function (s) { return Number(String(s).replace(/[^0-9.]/g, '')); };
+  var money = function (n) { return '$' + (n < 0.1 ? n.toFixed(4) : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); };
+  CAT.items.forEach(function (p) {
+    if (p.id === 'arroz25') { p.price = 21288; p.dec = '.80'; } // 1,040 sacos × $20.47 = $21,288.80
+    if (p.id === 'aceite') p.img = 'c055b'; // foto completa (la anterior tenía la base de la botella cortada)
+    var units = num(p.stats[1][0]), pres = p.stats[0][0], unit;
+    p.msg = 'Hola, estoy interesado en un contenedor de ' + p.name + (p.g === 'ele' ? '' : ' ' + pres) + ' (Carga Comercial)';
+    if (p.g === 'ele') { unit = p.price; p.price = Math.round(unit * units); p.name = p.name.replace(' ' + pres, ''); }
+    else unit = U[p.id] != null ? U[p.id] : p.price / units;
+    p.cents = true; p.unit = ''; // precio con centésimas; la palabra Contenedor va como etiqueta arriba del precio
+    p.tag = money(unit) + ' u';
+    p.ustr = money(unit);
+    p.stats = [[pres, p.g === 'ele' ? 'Capacidad' : 'Presentación'], [units.toLocaleString('en-US'), 'Unidades / cont.']];
+    p.specs = p.g === 'ele' ? [['Tiempo de entrega', '7 – 15 días'], ['Contenedor', 'Puedes armarlo combinando los equipos que prefieras']] : [];
+    p.dtag = p.out ? 'Agotado' : '';
+  });
+  // Quita la ficha técnica cuando no tiene datos nuevos y no repite el nombre en la barra de arriba
+  // Precio por unidad al lado del precio del contenedor
+  new MutationObserver(function () {
+    var pg = document.querySelector('#detail .page'); if (!pg || pg.getAttribute('data-px')) return;
+    var id = (location.hash || '').slice(1), p = null;
+    CAT.items.forEach(function (x) { if (x.id === id) p = x; });
+    var bp = pg.querySelector('.bp'); if (!bp || !p) return;
+    pg.setAttribute('data-px', '1');
+    var t = p.ustr.slice(1).split('.');
+    var box = document.createElement('div'); box.className = 'px2';
+    var a = document.createElement('div'), b = document.createElement('div');
+    bp.parentNode.insertBefore(box, bp); a.appendChild(bp); box.appendChild(a); box.appendChild(b);
+    b.innerHTML = '<span class="bp"><small></small>$' + t[0] + '<small>.' + t[1] + '</small> <em>USD</em></span>';
+  }).observe(document.getElementById('detail'), { childList: true, subtree: true });
+  // Centavos distintos de .00 en el precio del contenedor (p. ej. arroz a $21,288.80)
+  new MutationObserver(function () {
+    CAT.items.forEach(function (p) {
+      if (!p.dec) return;
+      var els = [].slice.call(document.querySelectorAll('#grid .card[data-id="' + p.id + '"]'));
+      if (location.hash === '#' + p.id) els = els.concat([].slice.call(document.querySelectorAll('#detail .bp')));
+      els.forEach(function (el) { el.querySelectorAll('small').forEach(function (x) { if (x.textContent === '.00') x.textContent = p.dec; }); });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(function () { var s = document.querySelector('#detail .spec'); if (s && !s.querySelector('div')) s.remove(); var t = document.querySelector('#detail .pt'); if (t) t.textContent = 'Carga Comercial'; }).observe(document.getElementById('detail'), { childList: true });
+})();
+</script>
+<script src="media/js/productos-5.js"></script>
+<script>
+(function () {
+  var bar = document.getElementById('filters');
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-f]'); if (!b) return;
+    var f = b.dataset.f;
+    bar.querySelectorAll('.pill').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('#grid .grp').forEach(function (g) {
+      var show = !f || g.getAttribute('aria-label') === f;
+      g.hidden = !show;
+      if (show) g.querySelectorAll('.card,h2').forEach(function (el) { el.classList.add('in'); el.style.transitionDelay = '0ms'; });
+    });
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>

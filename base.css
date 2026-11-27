@@ -1,0 +1,70 @@
+*{box-sizing:border-box}
+html,body{margin:0;background:#0A0D0B}
+/* El desplazamiento suave lo hace el script; el CSS no debe sumarle otro suavizado */
+html{scroll-behavior:auto!important}
+body{color:#FFFFFF;font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+svg{display:block}
+.glass{background:rgba(255,255,255,0.07);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,0.14);box-shadow:inset 0 1px 0 rgba(255,255,255,0.16),0 12px 32px rgba(0,0,0,0.28)}
+.card.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,0.06);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)}
+/* Contactos y catálogos: mismo aspecto sin el desenfoque en vivo (lo que más cuesta al teléfono al hacer scroll) */
+.contact.glass,.cat.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,0.08)}
+.pill{font-size:14px!important}
+.tap{transition:transform 140ms cubic-bezier(.2,.8,.2,1),background-color 180ms ease,border-color 180ms ease,filter 180ms ease,color 180ms ease,opacity 180ms ease}
+.tap:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible{outline:2px solid #6FDC8C;outline-offset:3px;border-radius:14px}
+.glass.tap:active{background:rgba(255,255,255,0.15)}
+.row:active{background:rgba(255,255,255,0.1)}
+@media (hover:hover){.glass.tap:hover{background:rgba(255,255,255,0.11);border-color:rgba(255,255,255,0.22)}.row:hover{background:rgba(255,255,255,0.06)}}
+.free{color:#003A26;background:#6FDC8C}
+.media{background:#111612}
+@keyframes intro{from{opacity:0;-webkit-transform:translateY(14px);transform:translateY(14px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes intro-down{from{opacity:0;-webkit-transform:translateY(-24px);transform:translateY(-24px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes intro-up-b{from{opacity:0;-webkit-transform:translateY(32px);transform:translateY(32px)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes page-in-b{from{-webkit-transform:translateX(100%);transform:translateX(100%)}to{-webkit-transform:none;transform:none}}
+@keyframes moto-in-b{from{opacity:0;-webkit-transform:scale(1.06);transform:scale(1.06)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes cta-in-b{from{opacity:0;-webkit-transform:translateY(24px);transform:translateY(24px)}to{opacity:1;-webkit-transform:none;transform:none}}
+html.rv-on .rv{opacity:0}
+/* Animaciones iguales al prototipo, siempre activas */
+.hero-photo{transform-origin:58% 30%;will-change:transform;-webkit-animation:hero-in 2.6s cubic-bezier(.22,1,.36,1) both,hero-loop 16s ease-in-out 2.6s infinite;animation:hero-in 2.6s cubic-bezier(.22,1,.36,1) both,hero-loop 16s ease-in-out 2.6s infinite}
+.sweep::before{will-change:transform,opacity;animation:sweep 5.5s cubic-bezier(.45,0,.55,1) 2s infinite}
+.cat-box::after{animation:border-spin 4.5s linear infinite}
+.i1{animation:intro .8s cubic-bezier(.22,1,.36,1) .05s both}.i2{animation:intro .7s cubic-bezier(.22,1,.36,1) .18s both}.i3{animation:intro .7s cubic-bezier(.22,1,.36,1) .28s both}
+.i4{animation:intro .6s cubic-bezier(.22,1,.36,1) .38s backwards}.i5{animation:intro .6s cubic-bezier(.22,1,.36,1) .45s backwards}.i6{animation:intro .6s cubic-bezier(.22,1,.36,1) .52s backwards}.i7{animation:intro .6s cubic-bezier(.22,1,.36,1) .62s both}
+.page{animation:page-in-b .5s cubic-bezier(.22,1,.36,1) both}
+.big-media{animation:moto-in-b .8s cubic-bezier(.22,1,.36,1) .15s both}
+.float-cta{animation:cta-in-b .6s cubic-bezier(.22,1,.36,1) .35s backwards}
+.intro-nav{animation:intro-down .8s cubic-bezier(.22,1,.36,1) both}
+.intro-up2{animation:intro-up-b .9s cubic-bezier(.22,1,.36,1) .45s both}
+@media (prefers-reduced-motion: reduce){.hero-photo,.sweep::before,.i1,.i2,.i3,.i4,.i5,.i6,.i7,.intro-nav,.intro-up2{animation:none!important}}
+/* Tarjetas de catálogo: el precio con su unidad en dos líneas para que la flecha no se salga, títulos de hasta 3 líneas y precios alineados */
+.grid .cb{flex:1}
+.grid .cb .name{-webkit-line-clamp:3}
+.grid .cb .pr{margin-top:auto;align-items:flex-end}
+.grid .cb .price{white-space:normal;min-width:0}
+.grid .cb .price .un{display:block;margin-top:1px;font-size:11px;line-height:1.2;white-space:nowrap}
+.grid .cb .go{margin-bottom:2px}
+.grp h2{flex-wrap:wrap;row-gap:0}
+.grp h2 span{display:none}
+/* Detalle: la foto termina antes de la zona oscura para que los productos altos (botellas) no se vean cortados */
+.stage.st-d{padding:124px 40px 112px;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 74%,#D4D9D6 82%,#6A716C 90%,#1A1F1C 96%,#0A0D0B 100%)}
+/* Todas las tarjetas de todos los catálogos con el mismo campo de imagen (4:5) y el producto debajo de la cápsula de arriba */
+#grid .stage.st-c,#grid .stage.st-c.st-w{aspect-ratio:4/5;padding:42px 16px 30px}
+/* En iPhone (Safari) el campo de imagen se encogía cuando el título ocupaba más líneas: ancho completo y sin encogerse */
+#grid .card .stage.st-c{flex:none;width:100%;align-self:stretch}
+/* Tamaños fijos calculados del ancho de la tarjeta (no dependen del alto), así el iPhone no agranda ni encoge las fotos */
+@supports (height:1cqw){
+#grid .card{container-type:inline-size}
+#grid .card .stage.st-c{height:125cqw;aspect-ratio:auto;min-height:0}
+#grid .card .stage.st-c .prod{max-width:calc(100cqw - 32px);max-height:calc(125cqw - 72px)}
+}
+/* Flecha de las tarjetas siempre pegada a la derecha (en iPhone el bloque de texto no ocupaba todo el ancho) */
+#grid .card .cb,#grid .card .cinfo{width:100%;align-self:stretch;box-sizing:border-box}
+#grid .card .pr{width:100%}
+#grid .card .go,#grid .card .cinfo span[aria-hidden="true"]{margin-left:auto}
+
+/* "Agotado" abajo a la izquierda de la imagen */
+#grid .card .chip-o{top:auto;right:auto;bottom:10px;left:10px}
+/* Pie de catálogos: "SD EXPRESS" nunca se separa en dos líneas */
+p span[style*="6FDC8C"],p[style*="font-size: 12px; letter-spacing: 0.08em"]{white-space:nowrap}

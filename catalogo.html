@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de Motos Torvan — SD EXPRESS</title>
+<meta name="description" content="Catálogo interactivo de motos Torvan, eléctricas y de combustión, con envío gratis. Marca exclusiva de SD EXPRESS.">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo de Motos Torvan — SD EXPRESS">
+<meta property="og:description" content="Motos eléctricas y de combustión con envío gratis. Marca exclusiva de SD EXPRESS.">
+<meta property="og:url" content="https://acceso-rapido.vercel.app/catalogo">
+<meta property="og:image" content="https://acceso-rapido.vercel.app/posters/max-one.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23217732'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="base.css">
+<style>
+.pill{flex:1;min-height:34px;border-radius:999px;border:0;cursor:pointer;font-size:12px;font-weight:600;background:transparent;color:#DCE3DE}
+.pill[aria-selected="true"]{background:#6FDC8C;color:#003A26}
+#filters .pill{font-size:16px!important;letter-spacing:.01em}
+.card{width:100%;padding:0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:left;cursor:pointer}
+.card:active{background:rgba(255,255,255,0.12)}
+.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.page{position:fixed;inset:0;z-index:20;overflow-y:auto;background:#0A0D0B;scrollbar-width:none;overscroll-behavior:contain}
+.page::-webkit-scrollbar{display:none}
+.back{width:44px;height:44px;flex:none;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#FFFFFF;cursor:pointer}
+.back svg{transform:rotate(180deg)}
+.bar{padding:6px 12px 6px 6px;border-radius:999px;display:flex;align-items:center;gap:10px;background:rgba(10,13,11,0.6)}
+.wa-tip{opacity:0;translate:8px -50%;animation:wa-tip 20s ease 1.2s infinite}
+@keyframes wa-tip{0%{opacity:0;translate:8px -50%}2%,25%{opacity:1;translate:0 -50%}27%,100%{opacity:0;translate:8px -50%}}
+@keyframes page-in{from{translate:100% 0}to{translate:0 0}}
+@keyframes moto-in{from{opacity:0;scale:1.06}to{opacity:1;scale:1}}
+@keyframes cta-in{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes intro-up{from{opacity:0;translate:0 32px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:none}}
+@media (hover:hover){.card:hover{background:rgba(255,255,255,0.1);border-color:rgba(111,220,140,0.35)}.pill[aria-selected="false"]:hover{background:rgba(255,255,255,0.1)}.back:hover{background:rgba(255,255,255,0.14)}.cta:hover{filter:brightness(1.07)}}
+@media (prefers-reduced-motion: no-preference){
+.page{animation:page-in .5s cubic-bezier(.22,1,.36,1) both}
+.big-media{animation:moto-in .8s cubic-bezier(.22,1,.36,1) .15s both}
+.float-cta{animation:cta-in .6s cubic-bezier(.22,1,.36,1) .35s both}
+.intro-nav{animation:intro-down .8s cubic-bezier(.22,1,.36,1) both}
+.intro-up2{animation:intro-up .9s cubic-bezier(.22,1,.36,1) .45s both}
+}
+</style>
+</head>
+<body>
+<nav class="intro-nav" aria-label="Navegación" style="position: sticky; top: 0; z-index: 5; padding: calc(22px + env(safe-area-inset-top)) 16px 16px; background: linear-gradient(180deg, #0A0D0B 0%, #0A0D0B 88%, rgba(10,13,11,0) 100%)">
+<div class="glass bar" style="max-width: 480px; margin: 0 auto">
+<a class="tap back" href="index.html" aria-label="Volver al acceso rápido de SD EXPRESS"><span data-icon="arrow 16 18"></span></a>
+<h1 style="margin: 0; font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap">Catálogo de <span style="color: #6FDC8C">Motos</span></h1>
+<span data-icon="logo 69 30" data-label="SD EXPRESS" style="margin-left: auto; flex: none"></span>
+</div>
+<div style="max-width: 480px; margin: 0 auto; padding: 10px 4px 0">
+<div id="filters" role="tablist" aria-label="Tipo de moto" class="glass intro-up2" style="padding: 4px; border-radius: 999px; display: flex; gap: 4px; background: rgba(255,255,255,0.05)"></div>
+</div>
+</nav>
+<main style="max-width: 480px; margin: 0 auto; padding: 8px 20px 48px; display: flex; flex-direction: column; gap: 22px">
+<section id="grid" aria-label="Modelos" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"></section>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding-top: 6px">
+<p style="margin: 0; font-size: 14px; font-weight: 600">Torvan, marca exclusiva de <span style="color: #6FDC8C">SD EXPRESS</span></p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; color: #B7C3BB">© 2026 SD EXPRESS</p>
+</div>
+</main>
+<div id="detail"></div>
+<script>window.RV_CFG = { dur: 650, step: 50, cap: 150 };</script>
+<script src="icons.js"></script>
+<script src="reveal.js"></script>
+<script src="catalogo.js"></script>
+<script src="dedup.js"></script>
+</body>
+</html>
